@@ -1,0 +1,234 @@
+mysql> show databases;
++---------------------------+
+| Database                  |
++---------------------------+
+| bankaccount               |
+| database1                 |
+| ecommerce                 |
+| ecommerces                |
+| information_schema        |
+| joins                     |
+| mysql                     |
+| performance_schema        |
+| student_management_system |
+| studentmanagementsystem   |
+| sys                       |
++---------------------------+
+11 rows in set (0.07 sec)
+mysql> use ecommerce;
+Database changed
+mysql> DELIMITER //
+mysql>
+mysql> DELIMITER ;
+mysql> CALL getEmployeesDetails();
++--------+----------+----------+
+| emp_id | emp_name | salary   |
++--------+----------+----------+
+|      1 | samu     | 25000.00 |
+|      2 | sam      |  3000.00 |
+|      3 | pooja    | 60000.00 |
++--------+----------+----------+
+3 rows in set (0.02 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> ^C
+mysql> DROP PROCEDURE IF EXISTS getEmployeesDetails;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE getEmployeesDetails()
+    -> BEGIN
+    ->     SELECT * FROM employees;
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> SHOW PROCEDURE STATUS WHERE Db='ecommerce';
++-----------+---------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| Db        | Name                | Type      | Definer        | Modified            | Created             | Security_type | Comment | character_set_client | collation_connection | Database Collation |
++-----------+---------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+| ecommerce | getEmployeesDetails | PROCEDURE | root@localhost | 2026-06-17 13:52:49 | 2026-06-17 13:52:49 | DEFINER       |         | utf8mb4              | utf8mb4_0900_ai_ci   | utf8mb4_0900_ai_ci |
++-----------+---------------------+-----------+----------------+---------------------+---------------------+---------------+---------+----------------------+----------------------+--------------------+
+1 row in set (0.03 sec)
+
+mysql> SELECT * FROM employees;
++--------+----------+----------+
+| emp_id | emp_name | salary   |
++--------+----------+----------+
+|      1 | samu     | 25000.00 |
+|      2 | sam      |  3000.00 |
+|      3 | pooja    | 60000.00 |
++--------+----------+----------+
+3 rows in set (0.00 sec)
+mysql> show databases;
++---------------------------+
+| Database                  |
++---------------------------+
+| bankaccount               |
+| database1                 |
+| ecommerce                 |
+| ecommerces                |
+| information_schema        |
+| joins                     |
+| mysql                     |
+| performance_schema        |
+| student_management_system |
+| studentmanagementsystem   |
+| sys                       |
++---------------------------+
+11 rows in set (0.00 sec)
+
+mysql> use mysql;
+Database changed
+mysql> CREATE TABLE employee (
+    ->          employee_id INT ' at line 1
+mysql> Query OK, 0 rows affected (0.05 sec)
+    
+mysql>  INSERT INTO employee VALUES' at line 1
+    ->     employee_id INT PRIMARY KEY,
+    ->     name VARCHAR(100),
+    ->     department VARCHAR(50),
+    ->     salary INT
+    -> );
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> INSERT INTO employees (employee_id, name, department, salary)
+    -> VALUES
+    -> (1, 'pooja jaiswar', 'HR', 10000),
+    -> (2, 'Sunil Patil', 'Marketing', 20000),
+    -> (3, 'Nilam Patil', 'Finance', 30000),
+    -> (4, 'Sachin Desale', 'IT', 40000),
+    -> (5, 'Vaishnavi Shinde', 'IT', 50000);
+Query OK, 5 rows affected (0.04 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM employees;
++-------------+------------------+------------+--------+
+| employee_id | name             | department | salary |
++-------------+------------------+------------+--------+
+|           1 | pooja jaiswar    | HR         |  10000 |
+|           2 | Sunil Patil      | Marketing  |  20000 |
+|           3 | Nilam Patil      | Finance    |  30000 |
+|           4 | Sachin Desale    | IT         |  40000 |
+|           5 | Vaishnavi Shinde | IT         |  50000 |
++-------------+------------------+------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE getEmployeesDetails()
+    -> BEGIN
+    ->     SELECT * FROM employees;
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL getEmployeesDetails();
++-------------+------------------+------------+--------+
+| employee_id | name             | department | salary |
++-------------+------------------+------------+--------+
+|           1 | pooja jaiswar    | HR         |  10000 |
+|           2 | Sunil Patil      | Marketing  |  20000 |
+|           3 | Nilam Patil      | Finance    |  30000 |
+|           4 | Sachin Desale    | IT         |  40000 |
+|           5 | Vaishnavi Shinde | IT         |  50000 |
++-------------+------------------+------------+--------+
+5 rows in set (0.02 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE getEmployeeByDepartment(
+    ->     IN dept_name VARCHAR(50)
+    -> )
+    -> BEGIN
+    ->     SELECT *
+    ->     FROM employees
+    ->     WHERE department = dept_name;
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL getEmployeeByDepartment('HR');
++-------------+----------------+------------+--------+
+| employee_id | name           | department | salary |
++-------------+----------------+------------+--------+
+|           1 | pooja jaiswar  | HR         |  10000 |
++-------------+----------------+------------+--------+
+1 row in set (0.03 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> CALL getEmployeeByDepartment('Marketing');
++-------------+-------------+------------+--------+
+| employee_id | name        | department | salary |
++-------------+-------------+------------+--------+
+|           2 | Sunil Patil | Marketing  |  20000 |
++-------------+-------------+------------+--------+
+1 row in set (0.02 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE getEmployeeCount(
+    ->     OUT total INT
+    -> )
+    -> BEGIN
+    ->     SELECT COUNT(*) INTO total
+    ->     FROM employees;
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL getEmployeeCount(@total);
+Query OK, 1 row affected (0.04 sec)
+
+mysql>
+mysql> SELECT @total;
++--------+
+| @total |
++--------+
+|      5 |
++--------+
+1 row in set (0.02 sec)
+
+mysql> DELIMITER //
+mysql>
+mysql> CREATE PROCEDURE addEmployee(
+    ->     IN id INT,
+    ->     IN emp_name VARCHAR(50),
+    ->     IN dept VARCHAR(50),
+    ->     IN emp_salary DOUBLE
+    -> )
+    -> BEGIN
+    ->     INSERT INTO employees
+    ->     VALUES (id, emp_name, dept, emp_salary);
+    -> END //
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> DELIMITER ;
+mysql> CALL addEmployee(106, 'Rohan Singh', 'HR', 50000);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> SELECT * FROM employees;
++-------------+------------------+------------+--------+
+| employee_id | name             | department | salary |
++-------------+------------------+------------+--------+
+|           1 | Pooja jaiswar    | HR         |  10000 |
+|           2 | Sunil Patil      | Marketing  |  20000 |
+|           3 | Nilam Patil      | Finance    |  30000 |
+|           4 | Sachin Desale    | IT         |  40000 |
+|           5 | Vaishnavi Shinde | IT         |  50000 |
+|         106 | Rohan Singh      | HR         |  50000 |
++-------------+------------------+------------+--------+
+6 rows in set (0.00 sec)
